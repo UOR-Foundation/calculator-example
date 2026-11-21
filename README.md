@@ -1,4 +1,15 @@
+![calculator-example: illustrative local Foundation PNG placeholder, pending project artwork](assets/readme-banner-PLACEHOLDER.png)
+
+*Placeholder artwork pending UOR Foundation brand approval.*
+
 # Calculator
+
+**A reference PrismPM calculator application with its model, generated outputs and verification workflow available for inspection.** The production SDK migration is not yet released; build success does not supersede that status.
+
+[Build and run](#build-push-run) · [Deploying](#inspect-and-deploy) · [Source model](#authoritative-model) · [Production artifacts](#generated-production-closure) · [SDK updates](#sdk-and-template-updates) · [Licenses](#licenses)
+
+[![Verification workflow](https://github.com/UOR-Foundation/calculator-example/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/UOR-Foundation/calculator-example/actions/workflows/verify.yml) [![MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-718096)](LICENSE-MIT)
+
 
 Calculator is the reference PrismPM product: one authoritative application
 model plus one authoritative production-system model become a portable Pages
