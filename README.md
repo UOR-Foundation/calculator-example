@@ -1,5 +1,28 @@
 # Calculator
 
+![Calculator reference application and production model](docs/assets/readme-banner.webp)
+
+[![SDK bootstrap](https://github.com/UOR-Foundation/calculator-example/actions/workflows/bootstrap.yml/badge.svg)](https://github.com/UOR-Foundation/calculator-example/actions/workflows/bootstrap.yml)
+
+A calculator is a small enough application to inspect end to end, but its production system is complex enough to exercise the path from a model to a browser application and a stateful service. This repository is a reference for evaluating that path, not evidence that the new production SDK or both service releases have already shipped.
+
+## Start here
+
+- **Try the historical portable application:** [Calculator Pages](https://uor-foundation.github.io/calculator-example/). As a reader exercise, enter 2 and 3 and select addition; the expected result is 5. This is an expected result, not a newly observed live test or proof that the corrected projection has been published.
+- **Inspect the committed evidence:** compare the application and system models in [src](src) with [Calculator verification](CALCULATOR-VERIFICATION.md) and the [historical baseline record](artifacts/calculator-baseline.json). The baseline records the September 5, 2026 historical observation, not current live availability. The production migration remains unsealed.
+- **Prepare a native evaluation:** first establish the [SDK and template updates](#sdk-and-template-updates) requirements and [baseline closure](https://github.com/UOR-Foundation/calculator-example/issues/22). At the inspected source revision, both `prismpm.lock` and `template.lock` are absent, so do not follow the production build or publication instructions until the accepted bootstrap has produced them. [SDK migration](https://github.com/UOR-Foundation/calculator-example/issues/12) tracks that prerequisite.
+
+## Contents
+
+- [Build, push, run](#build-push-run)
+- [Inspect and deploy](#inspect-and-deploy)
+- [Authoritative model](#authoritative-model)
+- [Generated production closure](#generated-production-closure)
+- [Pages profile](#pages-profile)
+- [SDK and template updates](#sdk-and-template-updates)
+- [Licenses](#licenses)
+- [Contribution](CONTRIBUTING.md) · [Security](SECURITY.md) · [Conformance](CONFORMANCE.md)
+
 Calculator is the reference PrismPM product: one authoritative application
 model plus one authoritative production-system model become a portable Pages
 application and complete A/B service releases.
