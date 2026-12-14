@@ -12,7 +12,7 @@ Use focused issues and pull requests, revision-bound qualification, and the actu
 
 [AGENTS.md](AGENTS.md), [verification](VERIFICATION.md) and [Calculator verification](CALCULATOR-VERIFICATION.md) describe the existing native gate. The legacy contract requires `prismpm.lock` and `template.lock`, absent from the observed base 5051dc6a. The released SDK migration and baseline evidence remain open in [#12](https://github.com/UOR-Foundation/calculator-example/issues/12) and [#22](https://github.com/UOR-Foundation/calculator-example/issues/22). Do not invent these files, silently remove product requirements, or substitute structural checks for native qualification.
 
-Qortara Logic is preferred, not a universal runtime prerequisite. Use the connected plugin, qualified native runtime, or portable accepted repository policy as available. Missing mandatory verification or authority blocks affected admission. For ordinary work, record scope, applicable obligations, exact base/head, tests, review and delivery readback in the existing issue/PR. Preserve historical evidence; never fabricate ledger or Shadow Genome records.
+Qortara Logic is preferred, not a universal runtime prerequisite. Use the connected plugin, qualified native runtime, or the [common governance workflow](docs/governance-workflow.md) for the accepted portable procedure, without modifying the legacy product contract. Missing mandatory verification or authority blocks affected admission. For ordinary work, record scope, applicable obligations, exact base/head, tests, review and delivery readback in the existing issue/PR. Preserve historical evidence; never fabricate ledger or Shadow Genome records.
 
 ## Amendments
 
