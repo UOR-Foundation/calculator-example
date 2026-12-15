@@ -1,5 +1,45 @@
 # Calculator
 
+![Calculator reference application and production model](docs/assets/readme-banner.webp)
+
+[![SDK bootstrap](https://github.com/UOR-Foundation/calculator-example/actions/workflows/bootstrap.yml/badge.svg)](https://github.com/UOR-Foundation/calculator-example/actions/workflows/bootstrap.yml)
+
+A calculator is a small enough application to inspect end to end, but its production system is complex enough to exercise the path from a model to a browser application and a stateful service. This repository is a reference for evaluating that path, not evidence that the new production SDK or both service releases have already shipped.
+
+## Start here
+
+- **Try the historical portable application:** [Calculator Pages](https://uor-foundation.github.io/calculator-example/). As a reader exercise, enter 2 and 3 and select addition; the expected result is 5. This is an expected result, not a newly observed live test or proof that the corrected projection has been published.
+- **Inspect the committed evidence:** compare the application and system models in [src](src) with [Calculator verification](CALCULATOR-VERIFICATION.md) and the [historical baseline record](artifacts/calculator-baseline.json). The baseline records the September 5, 2026 historical observation, not current live availability. The production migration remains unsealed.
+- **Prepare a native evaluation:** first establish the [SDK and template updates](#sdk-and-template-updates) requirements and [baseline closure](https://github.com/UOR-Foundation/calculator-example/issues/22). At the inspected source revision, both `prismpm.lock` and `template.lock` are absent, so do not follow the production build or publication instructions until the accepted bootstrap has produced them. [SDK migration](https://github.com/UOR-Foundation/calculator-example/issues/12) tracks that prerequisite.
+
+## Current acceptance boundary
+
+The committed baseline record is `unsealed`; its corrected production
+closure is recorded as absent. The existing language-1.1 model lock is not
+a PrismPM SDK lock. At the inspected main revision (`5051dc6a`), the
+[bootstrap workflow](.github/workflows/bootstrap.yml) requires a missing
+`prismpm.lock` and the [repository gate](.github/workflows/verify.yml)
+still contains literal SDK-image placeholders. These are observed
+configuration blockers, not successful native acceptance.
+
+The separate [language-1.2 migration](https://github.com/UOR-Foundation/calculator-example/pull/26)
+reports local application-model verification but fourteen pre-existing
+`LLV7002` system-model proof failures. That report is not a fresh run
+of this README candidate. Full system acceptance remains open; the
+instructions below describe the intended qualified workflow, not a claim
+that the current checkout can execute it successfully.
+
+## Contents
+
+- [Build, push, run](#build-push-run)
+- [Inspect and deploy](#inspect-and-deploy)
+- [Authoritative model](#authoritative-model)
+- [Generated production closure](#generated-production-closure)
+- [Pages profile](#pages-profile)
+- [SDK and template updates](#sdk-and-template-updates)
+- [Licenses](#licenses)
+- [Contribution](CONTRIBUTING.md) · [Security](SECURITY.md) · [Conformance](CONFORMANCE.md)
+
 Calculator is the reference PrismPM product: one authoritative application
 model plus one authoritative production-system model become a portable Pages
 application and complete A/B service releases.
@@ -13,7 +53,8 @@ transcripts are available. These checks fail when release evidence is absent.
 
 ## Build, push, run
 
-Open the repository in its devcontainer. The container is the exact SDK image
+After the prerequisite SDK binding and acceptance steps above, open the
+repository in its devcontainer. The container is the exact SDK image
 recorded in `prismpm.lock`; the host needs only Git, Docker, and a devcontainer
 client. Only Docker's read-only `config.json` crosses into the container; host
 CLI plugins cannot shadow the SDK-owned Buildx and Compose plugins.
@@ -299,8 +340,8 @@ provided only to the single pinned `cargo publish` child process.
 
 ## SDK and template updates
 
-The devcontainer, Actions, `prismpm.lock`, and `template.lock` all select the
-same immutable SDK manifest. The initial migration invokes
+After the initial SDK binding succeeds, the devcontainer, Actions,
+`prismpm.lock`, and `template.lock` must select the same immutable SDK manifest. The initial migration invokes
 `bootstrap/render.sh` with the exact public SDK, Action, reviewed template
 policy-input commit, and runtime index; because neither lock exists in the
 historical repository, that one transaction consumes the reviewed migration
