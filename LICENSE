@@ -1,0 +1,10 @@
+This repository is licensed under either of
+
+- Apache License, Version 2.0 (LICENSE-APACHE)
+- MIT License (LICENSE-MIT)
+
+at your option. SPDX-License-Identifier: MIT OR Apache-2.0
+
+This records the existing dual-license declaration in Cargo.toml and the
+license-documentation exception described in issue #28. The original license
+texts and notices remain unchanged.
